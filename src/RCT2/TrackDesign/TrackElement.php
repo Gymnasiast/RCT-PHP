@@ -24,7 +24,7 @@ final class TrackElement
     ) {
     }
 
-    public static function fromTD6Bytes(RideType $rideType, int $firstByte, int $secondByte): self
+    public static function fromTD6Bytes(RideType $rideType, int $firstByte, int $secondByte, bool $isTD7): self
     {
         $trackPiece = TrackElementType::fromTD6($rideType, $firstByte);
         $hasChain = (bool)($secondByte & self::CHAIN_LIFT);
@@ -34,13 +34,21 @@ final class TrackElement
         $speed = 0;
         $seatRotation = SeatRotation::NONE;
 
-        if ($trackPiece === TrackElementType::Brakes || $trackPiece === TrackElementType::Booster)
+        // Vanilla RCT2 only supports this on these two, OpenRCT2 supports it on a few additional pieces.
+        $hasSpeedSettingInVanilla = $trackPiece === TrackElementType::Brakes || $trackPiece === TrackElementType::Booster;
+        $hasSpeedSettingInOpenRCT2 = $trackPiece->hasSpeedSetting();
+
+        if ($hasSpeedSettingInVanilla || ($hasSpeedSettingInOpenRCT2 && $isTD7))
         {
             $speed = $speedOrRotation << 1;
         }
         else
         {
             $seatRotation = SeatRotation::from($speedOrRotation);
+            if ($hasSpeedSettingInOpenRCT2)
+            {
+                $speed = 2;
+            }
         }
 
         return new self($trackPiece, $hasChain, $inverted, $colorScheme, $speed, $seatRotation);

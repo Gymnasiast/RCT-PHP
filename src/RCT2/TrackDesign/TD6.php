@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace RCTPHP\RCT2\TrackDesign;
 
 use Cyndaron\BinaryHandler\BinaryReader;
+use Cyndaron\BinaryHandler\IntegerSize;
 use RCTPHP\OpenRCT2\RideType;
 use RCTPHP\RCT12\Coordinates\BigHorizontal;
 use RCTPHP\RCT12\Coordinates\SmallHorizontal;
@@ -214,16 +215,25 @@ final class TD6
 
     private function readTrackElements(BinaryReader $reader): void
     {
+        $endMarker = 0xFF;
+        $trackTypeSize = IntegerSize::_8;
+        $isTD7 = $this->version === TrackDesignVersion::OPENRCT2;
+        if ($isTD7)
+        {
+            $endMarker = 0xFFFF;
+            $trackTypeSize = IntegerSize::_16;
+        }
+
         while (true)
         {
-            $firstByte = $reader->readUint8();
-            if ($firstByte === 0xFF)
+            $trackType = $reader->readUint($trackTypeSize);
+            if ($trackType === $endMarker)
             {
                 return;
             }
 
             $secondByte = $reader->readUint8();
-            $this->trackElements[] = TrackElement::fromTD6Bytes($this->rideType, $firstByte, $secondByte);
+            $this->trackElements[] = TrackElement::fromTD6Bytes($this->rideType, $trackType, $secondByte, $isTD7);
         }
     }
 

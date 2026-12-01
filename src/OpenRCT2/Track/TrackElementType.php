@@ -359,6 +359,20 @@ enum TrackElementType : int
     case DiagBrakes = 337;
     case DiagBlockBrakes = 338;
 
+    case DOWN_25_BRAKES = 339;
+    case DIAG_BOOSTER = 340;
+
+    case DIAG_FLAT_TO_UP_60_LONG_BASE = 341;
+    case DIAG_UP_60_TO_FLAT_LONG_BASE = 342;
+    case DIAG_FLAT_TO_DOWN_60_LONG_BASE = 343;
+    case DIAG_DOWN_60TO_FLAT_LONG_BASE = 344;
+    case LEFT_EIGHTH_DIVE_LOOP_UP_TO_ORTHOGONAL = 345;
+    case RIGHT_EIGHTH_DIVE_LOOP_UP_TO_ORTHOGONAL = 346;
+    case LEFT_EIGHTH_DIVE_LOOP_DOWN_TO_DIAG = 347;
+    case RIGHT_EIGHTH_DIVE_LOOP_DOWN_TO_DIAG = 348;
+
+    case DIAG_DOWN_25_BRAKES = 349;
+
     public static function fromTD4(RCT1RideType $rideType, int $input): self
     {
         if ($rideType === RCT1RideType::HEDGE_MAZE)
@@ -421,5 +435,42 @@ enum TrackElementType : int
             TrackTypeID::FlatTrack3x3_Alias => self::FlatTrack3x3,
             default => throw new RuntimeException('Invalid piece for a flat ride!'),
         };
+    }
+
+    public function isStation(): bool
+    {
+        return match ($this)
+        {
+            self::EndStation, self::BeginStation, self::MiddleStation => true,
+            default => false,
+        };
+    }
+
+    public function isBrakes(): bool
+    {
+        return match ($this)
+        {
+            self::Brakes, self::DiagBrakes, self::DOWN_25_BRAKES, self::DIAG_DOWN_25_BRAKES => true,
+            default => false,
+        };
+    }
+
+    public function isBlockBrakes(): bool
+    {
+        return ($this == self::BlockBrakes) || ($this == self::DiagBlockBrakes);
+    }
+
+    public function isBooster(): bool
+    {
+        return match ($this)
+        {
+            self::Booster, self::DIAG_BOOSTER => true,
+            default => false,
+        };
+    }
+
+    public function hasSpeedSetting(): bool
+    {
+        return $this->isBooster() || $this->isBrakes() || $this->isBlockBrakes();
     }
 }
