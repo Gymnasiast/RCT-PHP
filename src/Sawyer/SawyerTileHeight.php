@@ -11,9 +11,9 @@ final class SawyerTileHeight
     {
     }
 
-    public function asMetres(): int
+    public function asMetres(): float
     {
-        return (int)($this->internal * 3 / 4);
+        return ($this->internal * 3 / 4);
     }
 
     public function asMetresFormatted(): string

@@ -11,6 +11,11 @@ final class Height
     {
     }
 
+    public function asMetres(): float
+    {
+        return ($this->rawValue * 3 / 8);
+    }
+
     public function toRCT2Internal(): SawyerTileHeight
     {
         return new SawyerTileHeight($this->rawValue >> 1);
