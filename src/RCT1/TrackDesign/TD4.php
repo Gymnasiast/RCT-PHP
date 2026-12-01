@@ -149,9 +149,9 @@ final class TD4
         $statistics->maximumSpeed = new TrackDesignSpeed($reader->readUint8());
         $statistics->averageSpeed = new TrackDesignSpeed($reader->readUint8());
         $statistics->length = $reader->readUint16();
-        $statistics->maximumPositiveG = $reader->readUint8();
-        $statistics->maximumNegativeG = $reader->readSint8();
-        $statistics->maximumLateralG = $reader->readUint8();
+        $statistics->maximumPositiveG = $reader->readUint8() * 0.32;
+        $statistics->maximumNegativeG = $reader->readSint8() * 0.32;
+        $statistics->maximumLateralG = $reader->readUint8() * 0.32;
         // The upper 3 bits _may_ contain information about how much of the ride is covered.
         $statistics->numInversionsOrHoles = $reader->readUint8() & 0b00011111;
         $statistics->numDrops = $reader->readUint8() & 0b00111111;

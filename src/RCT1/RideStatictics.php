@@ -11,9 +11,9 @@ class RideStatictics
     public TrackDesignSpeed $maximumSpeed;
     public TrackDesignSpeed $averageSpeed;
     public int $length;
-    public int $maximumPositiveG;
-    public int $maximumNegativeG;
-    public int $maximumLateralG;
+    public float $maximumPositiveG;
+    public float $maximumNegativeG;
+    public float $maximumLateralG;
     public int $numInversionsOrHoles;
     public int $numDrops;
     public Height $highestDropHeight;
