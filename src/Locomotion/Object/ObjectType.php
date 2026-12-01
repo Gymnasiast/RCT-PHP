@@ -40,11 +40,11 @@ enum ObjectType : int
     case COMPETITOR = 32;
     case SCENARIO_TEXT = 33;
 
-//    private const MAPPING = [
-//        self::INTERFACE->value => InterfaceObject::class,
-//        self::SOUNDS->value => SoundObject::class,
-//        self::CURRENCY->value => CurrencyObject::class,
-//        self::TRACK->value => TrackObject::class,
-//        self::SCENARIO_TEXT->value => ScenarioTextObject::class,
-//    ];
+    //    private const MAPPING = [
+    //        self::INTERFACE->value => InterfaceObject::class,
+    //        self::SOUNDS->value => SoundObject::class,
+    //        self::CURRENCY->value => CurrencyObject::class,
+    //        self::TRACK->value => TrackObject::class,
+    //        self::SCENARIO_TEXT->value => ScenarioTextObject::class,
+    //    ];
 }

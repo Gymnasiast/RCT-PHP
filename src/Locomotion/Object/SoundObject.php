@@ -58,18 +58,18 @@ class SoundObject implements LocomotionObject, StringTableOwner
         $this->soundData = $soundData;
     }
 
-//    public function printData(): void
-//    {
-//
-//        $foldername = 'export/' . trim($this->header->name);
-//        if (!is_dir($foldername))
-//        {
-//            mkdir($foldername, recursive: true);
-//        }
-//
-//        foreach ($this->soundData as $index => $soundFile)
-//        {
-//            $soundFile->write("$foldername/{$index}.wav");
-//        }
-//    }
+    //    public function printData(): void
+    //    {
+    //
+    //        $foldername = 'export/' . trim($this->header->name);
+    //        if (!is_dir($foldername))
+    //        {
+    //            mkdir($foldername, recursive: true);
+    //        }
+    //
+    //        foreach ($this->soundData as $index => $soundFile)
+    //        {
+    //            $soundFile->write("$foldername/{$index}.wav");
+    //        }
+    //    }
 }

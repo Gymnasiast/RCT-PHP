@@ -81,10 +81,10 @@ abstract class DatDataPrinter
         }
 
         $imageTable = $this->object->getImageTable();
-//        foreach ($imageTable->entries as $entry)
-//        {
-//            var_dump($entry);
-//        }
+        //        foreach ($imageTable->entries as $entry)
+        //        {
+        //            var_dump($entry);
+        //        }
 
         $name = trim($this->header->name);
         $exportDir = __DIR__ . "/../../../export/{$name}";
