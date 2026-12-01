@@ -105,4 +105,29 @@ enum RideType : int
     case SINGLE_RAIL_ROLLER_COASTER = 97;
     case ALPINE_COASTER = 98;
     case CLASSIC_WOODEN_ROLLER_COASTER = 99;
+
+    public function isFlatRide(): bool
+    {
+        return match ($this)
+        {
+            RideType::SPIRAL_SLIDE => true,
+            RideType::DODGEMS => true,
+            RideType::SWINGING_SHIP => true,
+            RideType::SWINGING_INVERTER_SHIP => true,
+            RideType::MERRY_GO_ROUND => true,
+            RideType::FERRIS_WHEEL => true,
+            RideType::MOTION_SIMULATOR => true,
+            RideType::_3D_CINEMA => true,
+            RideType::TOP_SPIN => true,
+            RideType::SPACE_RINGS => true,
+            RideType::TWIST => true,
+            RideType::HAUNTED_HOUSE => true,
+            RideType::CIRCUS => true,
+            RideType::FLYING_SAUCERS => true,
+            RideType::CROOKED_HOUSE => true,
+            RideType::MAGIC_CARPET => true,
+            RideType::ENTERPRISE => true,
+            default => false,
+        };
+    }
 }

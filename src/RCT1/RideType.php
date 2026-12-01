@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace RCTPHP\RCT1;
 
 use RCTPHP\OpenRCT2\RideType as OpenRCT2RideType;
+use RCTPHP\RCT1\RideType as RCT1RideType;
 
 enum RideType : int
 {
@@ -182,6 +183,30 @@ enum RideType : int
             self::COFFEE_SHOP => OpenRCT2RideType::DRINK_STALL,
             self::FRIED_CHICKEN_STALL => OpenRCT2RideType::FOOD_STALL,
             self::LEMONADE_STALL => OpenRCT2RideType::DRINK_STALL,
+        };
+    }
+
+    public function isFlatRide(): bool
+    {
+        return match ($this)
+        {
+            RCT1RideType::SPIRAL_SLIDE => true,
+            RCT1RideType::DODGEMS => true,
+            RCT1RideType::SWINGING_SHIP => true,
+            RCT1RideType::SWINGING_INVERTER_SHIP => true,
+            RCT1RideType::MERRY_GO_ROUND => true,
+            RCT1RideType::FERRIS_WHEEL => true,
+            RCT1RideType::MOTION_SIMULATOR => true,
+            RCT1RideType::_3D_CINEMA => true,
+            RCT1RideType::TOP_SPIN => true,
+            RCT1RideType::SPACE_RINGS => true,
+            RCT1RideType::TWIST => true,
+            RCT1RideType::HAUNTED_HOUSE => true,
+            RCT1RideType::CIRCUS => true,
+            RCT1RideType::FLYING_SAUCERS => true,
+            RCT1RideType::CROOKED_HOUSE => true,
+            RCT1RideType::ENTERPRISE => true,
+            default => false,
         };
     }
 }

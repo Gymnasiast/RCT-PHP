@@ -368,7 +368,7 @@ enum TrackElementType : int
 
         if ($member = TrackTypeID::tryFrom($input))
         {
-            if (self::isFlatRide($rideType))
+            if ($rideType->isFlatRide())
             {
                 return self::normalizeFlatTrackAlias($member);
             }
@@ -396,7 +396,7 @@ enum TrackElementType : int
                 return self::RotationControlToggle;
             }
 
-            if (self::isFlatRide($rideType))
+            if ($rideType->isFlatRide())
             {
                 return self::normalizeFlatTrackAlias($member);
             }
@@ -420,55 +420,6 @@ enum TrackElementType : int
             TrackTypeID::FlatTrack1x4C_Alias => self::FlatTrack1x4C,
             TrackTypeID::FlatTrack3x3_Alias => self::FlatTrack3x3,
             default => throw new RuntimeException('Invalid piece for a flat ride!'),
-        };
-    }
-
-    private static function isFlatRide(RideType|RCT1RideType $rideType): bool
-    {
-        if ($rideType instanceof RCT1RideType)
-        {
-            return match ($rideType)
-            {
-                RCT1RideType::SPIRAL_SLIDE => true,
-                RCT1RideType::DODGEMS => true,
-                RCT1RideType::SWINGING_SHIP => true,
-                RCT1RideType::SWINGING_INVERTER_SHIP => true,
-                RCT1RideType::MERRY_GO_ROUND => true,
-                RCT1RideType::FERRIS_WHEEL => true,
-                RCT1RideType::MOTION_SIMULATOR => true,
-                RCT1RideType::_3D_CINEMA => true,
-                RCT1RideType::TOP_SPIN => true,
-                RCT1RideType::SPACE_RINGS => true,
-                RCT1RideType::TWIST => true,
-                RCT1RideType::HAUNTED_HOUSE => true,
-                RCT1RideType::CIRCUS => true,
-                RCT1RideType::FLYING_SAUCERS => true,
-                RCT1RideType::CROOKED_HOUSE => true,
-                RCT1RideType::ENTERPRISE => true,
-                default => false,
-            };
-        }
-
-        return match ($rideType)
-        {
-            RideType::SPIRAL_SLIDE => true,
-            RideType::DODGEMS => true,
-            RideType::SWINGING_SHIP => true,
-            RideType::SWINGING_INVERTER_SHIP => true,
-            RideType::MERRY_GO_ROUND => true,
-            RideType::FERRIS_WHEEL => true,
-            RideType::MOTION_SIMULATOR => true,
-            RideType::_3D_CINEMA => true,
-            RideType::TOP_SPIN => true,
-            RideType::SPACE_RINGS => true,
-            RideType::TWIST => true,
-            RideType::HAUNTED_HOUSE => true,
-            RideType::CIRCUS => true,
-            RideType::FLYING_SAUCERS => true,
-            RideType::CROOKED_HOUSE => true,
-            RideType::MAGIC_CARPET => true,
-            RideType::ENTERPRISE => true,
-            default => false,
         };
     }
 }
