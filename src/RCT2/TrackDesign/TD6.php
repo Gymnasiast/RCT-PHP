@@ -41,7 +41,6 @@ final class TD6
     public array $vehicleColors = [];
     public EntranceStyle $entranceStyle;
 
-    public int $totalAirTime;
     public int $departureControlFlags;
     public int $numberOfTrains;
     public int $carsPerTrain;
@@ -103,7 +102,8 @@ final class TD6
         $reader->seek(1);
 
         $this->entranceStyle = EntranceStyle::from($reader->readUint8());
-        $this->totalAirTime = $reader->readUint8();
+        $totalAirTime = floor(($reader->readUint8() * 1024) / 123) * 0.03;
+
         $this->departureControlFlags = $reader->readUint8();
         $this->numberOfTrains = $reader->readUint8();
         $this->carsPerTrain = $reader->readUint8();
@@ -111,7 +111,7 @@ final class TD6
         $this->maximumWaitingTime = $reader->readUint8();
         $this->operatingSetting = $reader->readUint8();
 
-        $this->statictics = $this->readStatistics($reader);
+        $this->statictics = $this->readStatistics($reader, $totalAirTime);
 
         $this->upkeepCost = $reader->readUint16();
 
@@ -176,7 +176,7 @@ final class TD6
         return $ret;
     }
 
-    private function readStatistics(BinaryReader $reader): RideStatictics
+    private function readStatistics(BinaryReader $reader, float $totalAirTime): RideStatictics
     {
         $statistics = new RideStatictics();
         $statistics->maximumSpeed = new TrackDesignSpeed($reader->readUint8());
@@ -192,6 +192,7 @@ final class TD6
         $statistics->excitement = $reader->readUint8() / 10;
         $statistics->intensity = $reader->readUint8() / 10;
         $statistics->nausea = $reader->readUint8() / 10;
+        $statistics->totalAirTime = $totalAirTime;
 
         return $statistics;
     }

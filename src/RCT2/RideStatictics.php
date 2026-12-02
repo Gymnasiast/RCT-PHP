@@ -20,4 +20,5 @@ class RideStatictics
     public float $excitement;
     public float $intensity;
     public float $nausea;
+    public float $totalAirTime;
 }
