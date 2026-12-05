@@ -14,7 +14,8 @@ class RideStatictics
     public float $maximumPositiveG;
     public float $maximumNegativeG;
     public float $maximumLateralG;
-    public int $numInversionsOrHoles;
+    public int $numInversions = 0;
+    public int $numHoles = 0;
     public int $numDrops;
     public Height $highestDropHeight;
     public float $excitement;

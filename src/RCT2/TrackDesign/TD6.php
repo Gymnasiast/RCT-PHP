@@ -186,7 +186,17 @@ final class TD6
         $statistics->maximumNegativeG = $reader->readSint8() * 0.32;
         $statistics->maximumLateralG = $reader->readUint8() * 0.32;
         // The upper 3 bits _may_ contain information about how much of the ride is covered.
-        $statistics->numInversionsOrHoles = $reader->readUint8() & 0b00011111;
+        $inversionsOrHoles = $reader->readUint8() & 0b00011111;
+        if ($this->rideType === RideType::MINI_GOLF)
+        {
+            // Track iteration will overwrite this info later on.
+            $statistics->numHoles = $inversionsOrHoles;
+        }
+        else
+        {
+            $statistics->numInversions = $inversionsOrHoles;
+        }
+
         $statistics->numDrops = $reader->readUint8() & 0b00111111;
         $statistics->highestDropHeight = new SawyerTileHeight($reader->readUint8());
         $statistics->excitement = $reader->readUint8() / 10;
