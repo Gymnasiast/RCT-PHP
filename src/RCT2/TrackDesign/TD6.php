@@ -242,14 +242,12 @@ final class TD6
     {
         while (true)
         {
-            $peek = $reader->readUint8();
-            if ($peek === 0xFF)
+            $firstByte = $reader->readSint8();
+            if ($firstByte === -1)
             {
                 return;
             }
-            $reader->seek(-1);
 
-            $firstByte = $reader->readSint8();
             $secondByte = $reader->readUint8();
             $direction = $secondByte & 0x7F;
             $isExit = (bool)($secondByte & 0b1000_0000);
@@ -264,17 +262,19 @@ final class TD6
     {
         while (true)
         {
-            $peek = $reader->readUint32();
-            if ($peek === 0)
+            $firstByte = $reader->readSint8();
+            $secondByte = $reader->readSint8();
+            $mazeEntry = $reader->readUint16();
+
+            $isEndMarker = $firstByte === 0 && $secondByte === 0 && $mazeEntry === 0;
+            if ($isEndMarker)
             {
                 return;
             }
-            $reader->seek(-4);
 
-            $x = new SmallHorizontal($reader->readSint8());
-            $y = new SmallHorizontal($reader->readSint8());
+            $x = new SmallHorizontal($firstByte);
+            $y = new SmallHorizontal($secondByte);
             $z = new SmallVertical(0);
-            $mazeEntry = $reader->readUint16();
             $direction = $mazeEntry & 0xFF;
             $type = ($mazeEntry & 0xFF00) >> 8;
 
