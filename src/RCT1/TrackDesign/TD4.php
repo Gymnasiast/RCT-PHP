@@ -12,11 +12,15 @@ use RCTPHP\RCT1\RideType;
 use RCTPHP\RCT1\TrackColor;
 use RCTPHP\RCT1\VehicleColor;
 use RCTPHP\RCT1\VehicleType;
+use RCTPHP\RCT12\Coordinates\SmallHorizontal;
+use RCTPHP\RCT12\Coordinates\SmallVertical;
+use RCTPHP\RCT12\TrackDesign\MazeElement;
 use RCTPHP\RCT12\TrackDesignSpeed;
 use RCTPHP\RCT12\TrackDesignVersion;
 use RCTPHP\RCT12\VehicleColorScheme;
+use RCTPHP\RCT2\TrackDesign\EntranceElement;
+use RCTPHP\RCT2\TrackDesign\TrackElement;
 use RCTPHP\Sawyer\RLE\RLEString;
-use RCTPHP\Util;
 
 final class TD4
 {
@@ -44,9 +48,29 @@ final class TD4
 
     public int $specialFeatures2 = 0;
 
+    /** @var TrackElement[] */
+    public array $trackElements;
+    /**
+     * @var EntranceElement[]
+     *
+     * Only used by mazes
+     */
+    public array $entranceElements = [];
+    /** @var MazeElement[] */
+    public array $mazeElements = [];
+
     public function __construct(BinaryReader $reader)
     {
         $this->readHeader($reader);
+
+        if ($this->rideType !== RideType::HEDGE_MAZE)
+        {
+            $this->readTrackElements($reader);
+        }
+        else
+        {
+            $this->readMazeElements($reader);
+        }
     }
 
     private function readHeader(BinaryReader $reader): void
@@ -171,5 +195,66 @@ final class TD4
         $statistics->nausea = $reader->readUint8() / 10;
 
         return $statistics;
+    }
+
+    private function readTrackElements(BinaryReader $reader): void
+    {
+        $newNumHoles = 0;
+
+        while (true)
+        {
+            $trackType = $reader->readUint8();
+            if ($trackType === 0xFF)
+            {
+                break;
+            }
+
+            $secondByte = $reader->readUint8();
+            $element = TrackElement::fromTD4Bytes($this->rideType, $trackType, $secondByte);
+            if ($element->trackPiece->isMiniGolfHole())
+            {
+                $newNumHoles++;
+            }
+
+
+            $this->trackElements[] = $element;
+        }
+
+        $this->statictics->numHoles = $newNumHoles;
+    }
+
+    private function readMazeElements(BinaryReader $reader): void
+    {
+        while (true)
+        {
+            $firstByte = $reader->readSint8();
+            $secondByte = $reader->readSint8();
+            $mazeEntry = $reader->readUint16();
+
+            $isEndMarker = $firstByte === 0 && $secondByte === 0 && $mazeEntry === 0;
+            if ($isEndMarker)
+            {
+                return;
+            }
+
+            $x = new SmallHorizontal($firstByte);
+            $y = new SmallHorizontal($secondByte);
+            $z = new SmallVertical(0);
+            $direction = $mazeEntry & 0xFF;
+            $type = ($mazeEntry & 0xFF00) >> 8;
+
+            if ($type === MazeElement::MAZE_ENTRANCE)
+            {
+                $this->entranceElements[] = new EntranceElement($x, $y, $z, $direction, false);
+            }
+            elseif ($type === MazeElement::MAZE_EXIT)
+            {
+                $this->entranceElements[] = new EntranceElement($x, $y, $z, $direction, true);
+            }
+            else
+            {
+                $this->mazeElements[] = new MazeElement($x, $y, $mazeEntry);
+            }
+        }
     }
 }

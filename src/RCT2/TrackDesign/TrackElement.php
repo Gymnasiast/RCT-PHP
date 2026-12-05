@@ -24,6 +24,24 @@ final class TrackElement
     ) {
     }
 
+    public static function fromTD4Bytes(RCT1RideType $rideType, int $firstByte, int $secondByte): self
+    {
+        $trackPiece = TrackElementType::fromTD4($rideType, $firstByte);
+        $hasChain = (bool)($secondByte & self::CHAIN_LIFT);
+        $inverted = (bool)($secondByte & self::INVERTED);
+        $colorScheme = ($secondByte & self::COLOUR_SCHEME) >> 4;
+        $speed = $secondByte & self::SPEED_OR_ROTATION;
+        $seatRotation = SeatRotation::NONE;
+
+        $hasSpeedSetting = $trackPiece === TrackElementType::Brakes || $trackPiece === TrackElementType::Booster;
+        if (!$hasSpeedSetting)
+        {
+            $speed = 0;
+        }
+
+        return new self($trackPiece, $hasChain, $inverted, $colorScheme, $speed, $seatRotation);
+    }
+
     public static function fromTD6Bytes(RideType $rideType, int $firstByte, int $secondByte, bool $isTD7): self
     {
         $trackPiece = TrackElementType::fromTD6($rideType, $firstByte);

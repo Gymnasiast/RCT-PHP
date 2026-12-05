@@ -27,6 +27,9 @@ class MazeElement
     public const RIGHT_BOTTOM_OUTER_WALL = (1 << 12);
     public const BOTTOM_RIGHT_OUTER_WALL = (1 << 13);
 
+    public const MAZE_ENTRANCE = 0x8;
+    public const MAZE_EXIT = 0x80;
+
     public function __construct(
         public readonly SmallHorizontal $x,
         public readonly SmallHorizontal $y,

@@ -30,9 +30,6 @@ final class TD6
 {
     private const MAX_TRAINS_PER_RIDE = 32;
 
-    private const MAZE_ENTRANCE = 0x8;
-    private const MAZE_EXIT = 0x80;
-
     public RideType $rideType;
     public int $specialFeatures;
     public OperatingMode $operatingMode;
@@ -329,11 +326,11 @@ final class TD6
             $direction = $mazeEntry & 0xFF;
             $type = ($mazeEntry & 0xFF00) >> 8;
 
-            if ($type === self::MAZE_ENTRANCE)
+            if ($type === MazeElement::MAZE_ENTRANCE)
             {
                 $this->entranceElements[] = new EntranceElement($x, $y, $z, $direction, false);
             }
-            elseif ($type === self::MAZE_EXIT)
+            elseif ($type === MazeElement::MAZE_EXIT)
             {
                 $this->entranceElements[] = new EntranceElement($x, $y, $z, $direction, true);
             }
