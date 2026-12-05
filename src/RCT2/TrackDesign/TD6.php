@@ -73,9 +73,38 @@ final class TD6
     /** @var SceneryElement[] */
     public array $sceneryElements = [];
 
+    // OpenRCT2 has split out some ride types in cases where the vehicles were too
+    // different to group them together. This is fine for RCT2 and RCTC too, as they
+    // will display them as independent ride types anyway.
+    private const RIDE_TYPE_OVERRIDES = [
+        '4X4     ' => RideType::MONSTER_TRUCKS,
+        'ARRT2   ' => RideType::HYPERCOASTER,
+        'ANACONDA' => RideType::HYPERCOASTER,
+        'BMRB    ' => RideType::HYPER_TWISTER,
+        'CERBERUS' => RideType::HYPER_TWISTER,
+        'GOLTR   ' => RideType::HYPER_TWISTER,
+        'WMSPIN  ' => RideType::SPINNING_WILD_MOUSE,
+        'RCT1ZLDB' => RideType::CLASSIC_MINI_ROLLER_COASTER,
+        'RCT1ZLOG' => RideType::CLASSIC_MINI_ROLLER_COASTER,
+        '#RCT1ROC' => RideType::CLASSIC_MINI_ROLLER_COASTER,
+        '#RCT1SPN' => RideType::CLASSIC_MINI_ROLLER_COASTER,
+    ];
+    
     public function __construct(BinaryReader $reader)
     {
         $this->readHeader($reader);
+    }
+
+    private function updateRideType(): void
+    {
+        foreach (self::RIDE_TYPE_OVERRIDES as $vehicleName => $override)
+        {
+            if ($this->vehicle->name === $vehicleName)
+            {
+                $this->rideType = $override;
+                return;
+            }
+        }
     }
 
     private function readHeader(BinaryReader $reader): void
@@ -121,6 +150,7 @@ final class TD6
         $this->specialFeatures2 = new SpecialFeatures2($reader->readUint32());
 
         $this->vehicle = DATHeader::fromReader($reader);
+        $this->updateRideType();
 
         $this->spaceRequiredX = $reader->readUint8();
         $this->spaceRequiredY = $reader->readUint8();
