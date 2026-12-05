@@ -6,6 +6,7 @@ namespace RCTPHP\RCT2\TrackDesign;
 use Cyndaron\BinaryHandler\BinaryReader;
 use Cyndaron\BinaryHandler\IntegerSize;
 use RCTPHP\OpenRCT2\RideType;
+use RCTPHP\OpenRCT2\Track\TrackElementType;
 use RCTPHP\RCT12\Coordinates\BigHorizontal;
 use RCTPHP\RCT12\Coordinates\SmallHorizontal;
 use RCTPHP\RCT12\Coordinates\SmallVertical;
@@ -226,6 +227,7 @@ final class TD6
 
     private function readTrackElements(BinaryReader $reader): void
     {
+        $newNumHoles = 0;
         $endMarker = 0xFF;
         $trackTypeSize = IntegerSize::_8;
         $isTD7 = $this->version === TrackDesignVersion::OPENRCT2;
@@ -240,12 +242,21 @@ final class TD6
             $trackType = $reader->readUint($trackTypeSize);
             if ($trackType === $endMarker)
             {
-                return;
+                break;
             }
 
             $secondByte = $reader->readUint8();
-            $this->trackElements[] = TrackElement::fromTD6Bytes($this->rideType, $trackType, $secondByte, $isTD7);
+            $element = TrackElement::fromTD6Bytes($this->rideType, $trackType, $secondByte, $isTD7);
+            if ($element->trackPiece->isMiniGolfHole())
+            {
+                $newNumHoles++;
+            }
+
+            
+            $this->trackElements[] = $element;
         }
+
+        $this->statictics->numHoles = $newNumHoles;
     }
 
     private function readEntranceElements(BinaryReader $reader): void

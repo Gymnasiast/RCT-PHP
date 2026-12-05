@@ -473,4 +473,15 @@ enum TrackElementType : int
     {
         return $this->isBooster() || $this->isBrakes() || $this->isBlockBrakes();
     }
+
+    public function isMiniGolfHole(): bool
+    {
+        return in_array($this, [
+            self::MinigolfHoleA,
+            self::MinigolfHoleB,
+            self::MinigolfHoleC,
+            self::MinigolfHoleD,
+            self::MinigolfHoleE,
+        ]);
+    }
 }
