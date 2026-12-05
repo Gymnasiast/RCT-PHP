@@ -5,6 +5,7 @@ namespace RCTPHP\RCT2\TrackDesign;
 
 use RCTPHP\OpenRCT2\RideType;
 use RCTPHP\OpenRCT2\Track\TrackElementType;
+use RCTPHP\RCT1\RideType as RCT1RideType;
 use RCTPHP\RCT2\SeatRotation;
 
 final class TrackElement
